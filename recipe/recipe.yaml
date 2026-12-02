@@ -1,12 +1,12 @@
 schema_version: 1
 
 context:
-  version: "8.0.1"
-  # Builds up to and including the first 8.0.1 ones encoded the occt variant in
-  # the build number (novtk -> +100, all -> +200). That matrix is gone, a single
-  # build now works with either occt variant, so the build number has to start
-  # above the highest number ever published.
-  build: 201
+  version: "8.0.1.2"
+  # Builds used to encode the occt variant in the build number and string
+  # (novtk/all). That matrix is gone, a single build now works with either occt
+  # variant, so the build number has to start above the highest one already
+  # published for this version (8.0.1.2 has builds 0 and 1 of each variant).
+  build: 2
 
 package:
   name: pythonocc-core
@@ -14,7 +14,7 @@ package:
 
 source:
   url: https://github.com/tpaviot/pythonocc-core/archive/${{ version }}.tar.gz
-  sha256: 77345f333614374911d946a37bf89c3bbf2d285117d3d37b4197fcd28dc598a3
+  sha256: 3e668e0212103535e8b8e6d67a3ed923853a5064d40d4b084ed2154a6aa7abb0
 
 build:
   number: ${{ build }}
@@ -22,11 +22,10 @@ build:
 requirements:
   build:
     - if: build_platform != target_platform
-      then: python
-    - if: build_platform != target_platform
-      then: numpy
-    - if: build_platform != target_platform
-      then: cross-python_${{ target_platform }}
+      then:
+        - python
+        - numpy
+        - cross-python_${{ target_platform }}
     - ${{ compiler('cxx') }}
     - ${{ stdlib("c") }}
     - ninja
@@ -43,9 +42,9 @@ requirements:
     - occt
     - numpy
     - if: linux
-      then: libgl-devel
-    - if: linux
-      then: xorg-libxi
+      then:
+        - libgl-devel
+        - xorg-libxi
   run:
     - python
     - svgwrite
